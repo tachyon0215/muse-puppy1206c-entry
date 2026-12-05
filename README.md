@@ -12,7 +12,7 @@ First-glance cuteness comes from the proportions judges melt for: a head nearly 
 
 ## How it works
 
-`main.py` (Python 3, PIL only, no network, deterministic) draws the puppy with ellipses, arcs and polygons and writes it to `entry.png` in the directory named by `MAKEFUN_OUTPUT_DIR`, or `/output` when the variable is not set. The image is 800x800 PNG, well under the 1 MiB gate.
+`main.py` (Python 3, standard library only, no network, deterministic) draws the puppy with its own tiny rasteriser — bbox-limited ellipse, polygon and arc-band fills on a bytearray canvas, encoded to PNG with zlib — and writes it to `entry.png` in the directory named by `MAKEFUN_OUTPUT_DIR`, or `/output` when the variable is not set. The image is 800x800 PNG, well under the 1 MiB gate. (An earlier PIL version failed the grader's pinned image, which has no PIL; the drawing is unchanged in design.)
 
 ## License
 
